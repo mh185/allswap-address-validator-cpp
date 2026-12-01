@@ -1,0 +1,15 @@
+load("@rules_cc//cc:defs.bzl", "cc_library", "cc_test")
+
+package(default_visibility = ["//visibility:public"])
+
+cc_library(
+    name = "allswap_address_validator",
+    hdrs = ["include/allswap/address_validator.hpp"],
+    includes = ["include"],
+)
+
+cc_test(
+    name = "validator_test",
+    srcs = ["tests/validator_test.cpp"],
+    deps = [":allswap_address_validator"],
+)
