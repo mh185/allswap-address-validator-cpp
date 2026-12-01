@@ -1,0 +1,18 @@
+name: Release Checksums
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+jobs:
+  checksums:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Compute v1.0.0 tarball hashes
+        run: |
+          curl -sL https://github.com/mh185/allswap-address-validator-cpp/archive/refs/tags/v1.0.0.tar.gz -o release.tar.gz
+          echo "SIZE=$(wc -c < release.tar.gz)"
+          echo "SHA256_SRI=sha256-$(openssl dgst -sha256 -binary release.tar.gz | openssl base64 -A)"
+          echo "SHA512_HEX=$(sha512sum release.tar.gz | awk '{print $1}')"
