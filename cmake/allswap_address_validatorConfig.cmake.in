@@ -1,0 +1,5 @@
+@PACKAGE_INIT@
+
+include("${CMAKE_CURRENT_LIST_DIR}/allswap_address_validatorTargets.cmake")
+
+check_required_components(allswap_address_validator)
